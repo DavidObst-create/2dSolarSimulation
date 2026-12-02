@@ -1,24 +1,14 @@
-public class Main() {
+public class Main {
 
-
+/*
+The basic sequence that will need to be followed every tick will be
+1. updatePosition
+    - will use the previous acceleration as the basis for calculating the new positions for each body in the list of bodies
+2. updateAcceleration
+    -this will use calculateGravityFrom in a nested for loop, iterating over each physicsbody for each body,
+      aggregating the gravitational pulls exerted by each body into a final new acceleration/vector
+3. updateVelocity
+4. reset acceleration
+ */
     //Key Methods
-    private void updatePosition(double dt) {
-
-    }
-    private void updateVelocity(double dt) {
-
-    }
-
-    private Vector2 calcDisplacement(Body target, Body attractor) {
-
-    }
-    private double calcDistance(Vector2 displacement) {
-
-    }
-    private Vector2 calcAccel() {
-
-    }
-    private Vector2 calcThrust() {
-
-    }
 }
