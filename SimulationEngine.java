@@ -2,9 +2,9 @@ import java.util.List;
 
 public class SimulationEngine {
 
-    public void step(List<PhysicsBody> bodies, dt) {
+    public void step(List<PhysicsBody> bodies,double dt) {
         for (PhysicsBody body: bodies) {
-            body.updatePotision(dt);
+            body.updatePosition(dt);
         }
 
         for (int i=0; i < bodies.size(); i++) {
@@ -18,7 +18,7 @@ public class SimulationEngine {
         }
 
         for (PhysicsBody body: bodies) {
-            body.updataVelocity(dt);
+            body.updateVelocity(dt);
         }
 
         for (PhysicsBody body : bodies) {

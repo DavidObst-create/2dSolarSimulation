@@ -5,6 +5,8 @@ public abstract class PhysicsBody {
     protected Vector2d position;
     protected double mass;
     protected Vector2d velocity;
+    protected int diameter;
+    protected Color color;
     public static final double G = 6.67430e-11;
 
     public PhysicsBody(Vector2d pAccel, Vector2d cAccel, Vector2d position, double mass, Vector2d velocity) {
@@ -48,6 +50,21 @@ public abstract class PhysicsBody {
     }
     public void setPosition(Vector2d position) {
         this.position = position;
+    }
+
+
+    public int getDiameter() {
+        return diameter;
+    }
+    public void setDiameter(int diameter) {
+        this.diameter = diameter;
+    }
+
+    public Color getColor() {
+        return color;
+    }
+    public void setColor(Color color) {
+        this.color = color;
     }
 
 

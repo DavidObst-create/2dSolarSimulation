@@ -1,10 +1,12 @@
+import java.util.ArrayList;
+
 public class SimulationCanvas {
-    public SimulationCanvas(int width int height) {
+    public SimulationCanvas(int width, int height) {
 
     }
-    public void drawBodies(List<PhysicsBody> bodies, SimulationCanvas canvas) {
+    public void drawBodies(List<PhysicsBody> bodies) {
         for (PhysicsBody body: bodies) {
-            canvas.draw(body.getPosition());
+            this.draw(body);
         }
     }
     public void draw(PhysicsBody body) {

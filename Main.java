@@ -1,5 +1,5 @@
 import java.util.ArrayList;
-import java.util.list;
+import java.util.List;
 
 public class Main {
     List<PhysicsBody> bodies = new ArrayList<>();
