@@ -1,5 +1,17 @@
-public class Main {
+import java.util.ArrayList;
+import java.util.list;
 
+public class Main {
+    List<PhysicsBody> bodies = new ArrayList<>();
+    SimulationCanvas canvas;
+    SimulationEngine engine;
+
+    public void run() {
+        while(true) {
+            engine.step(bodies, 1);
+            canvas.update();
+        }
+    }
 /*
 The basic sequence that will need to be followed every tick will be
 1. updatePosition

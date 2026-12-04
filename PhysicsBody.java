@@ -59,18 +59,12 @@ public abstract class PhysicsBody {
         this.pAccel = this.cAccel; //set previous to current
         this.cAccel = new Vector2d(0, 0); // set current to null in preparation for the next tick
     }
-
-
-
     // Velocity verlet integration
     // First, position position is updated according to the deltaTime value
-    //  (vec{x}(t+ Delta_t)=
-    //  vec{x}(t) +vec{v}(t)Delta_t +
-    //  1/2 * vec{a}(t)Delta t^{2})
     public void updatePosition(double dt) {
-        this.position = this.position
-                .add(this.velocity.scale(dt))
-                .add(this.pAccel.scale(0.5 * dt * dt));
+        this.position = this.position     //  (vec{x}(t+dt)= vec{x}(t)
+                .add(this.velocity.scale(dt))  //   +vec{v}(t)dt +
+                .add(this.pAccel.scale(0.5 * dt * dt));  // 1/2 * vec{a}(t)dt^2)
     }
     // then gravity is calculated from the new position
     public Vector2d calcGravityFrom(PhysicsBody other) {
@@ -86,12 +80,8 @@ public abstract class PhysicsBody {
         return acceleration;
     }
     // then acceleration is calculated from the new gravity value
-    //   (vec{v}(t+Delta_t)=
-    //   vec{v}(t)+
-    //   ( {vec{a}(t) + vec{a}(t+Delta_t)} ) / 2 * Delta_t
-
     public void updateVelocity(double dt) {
-        Vector2d averageAccel = this.pAccel.add(this.cAccel).scale(0.5);
-        this.velocity = this.velocity.add(averageAccel.scale(dt));
+        Vector2d averageAccel = this.pAccel.add(this.cAccel).scale(0.5);     //   (vec{v}(t+Delta_t)= vec{v}(t)+ {vec{a}(t)
+        this.velocity = this.velocity.add(averageAccel.scale(dt));     //   ( + vec{a}(t+Delta_t)} ) / 2 * Delta_t
     }
 }
