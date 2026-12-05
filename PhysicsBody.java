@@ -1,3 +1,5 @@
+import java.awt.Color;
+
 public abstract class PhysicsBody {
 
     protected Vector2d pAccel;
@@ -9,12 +11,14 @@ public abstract class PhysicsBody {
     protected Color color;
     public static final double G = 6.67430e-11;
 
-    public PhysicsBody(Vector2d pAccel, Vector2d cAccel, Vector2d position, double mass, Vector2d velocity) {
+    public PhysicsBody(Vector2d pAccel, Vector2d cAccel, Vector2d position, double mass, Vector2d velocity, int diamter, Color color) {
         this.pAccel = pAccel;
         this.cAccel = cAccel;
         this.position = position;
         this.mass = mass;
         this.velocity = velocity;
+        this.diameter = diameter;
+        this.color = color;
     }
 
     public Vector2d getpAccel() {
